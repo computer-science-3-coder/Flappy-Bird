@@ -3,58 +3,52 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#87d8f4">
-    <title>Flappy Bird</title>
+    <meta name="theme-color" content="#11152b">
+    <title>Dream Escape</title>
     <style>
       :root {
-        color-scheme: light;
+        color-scheme: dark;
         font-family: "Trebuchet MS", "Segoe UI", sans-serif;
-        background: #e9f8fc;
-        color: #17364b;
+        background: #101426;
+        color: #eef4ff;
       }
 
-      * {
-        box-sizing: border-box;
-      }
+      * { box-sizing: border-box; }
 
       body {
         min-height: 100vh;
         margin: 0;
         display: grid;
         place-items: center;
-        padding: 24px 16px;
+        padding: 22px 14px;
         background:
-          radial-gradient(ellipse at 50% 0%, #fff 0%, transparent 58%),
-          linear-gradient(180deg, #d9f4fb 0%, #f5fbf8 100%);
+          radial-gradient(ellipse at 50% 0%, #293452 0%, transparent 58%),
+          linear-gradient(160deg, #12182c, #080b17);
       }
 
-      main {
-        width: min(100%, 480px);
-        text-align: center;
-      }
+      main { width: min(100%, 520px); text-align: center; }
 
       h1 {
-        margin: 0 0 5px;
-        color: #14516a;
+        margin: 0 0 6px;
+        color: #e9eaff;
         font-size: clamp(2rem, 8vw, 2.8rem);
-        letter-spacing: 0.04em;
-        text-shadow: 0 2px 0 #fff;
+        letter-spacing: 0.12em;
+        text-shadow: 0 0 22px #8b81ff88;
       }
 
       .tagline {
-        margin: 0 0 18px;
-        color: #587688;
-        font-size: 0.98rem;
+        margin: 0 0 16px;
+        color: #a9badc;
+        font-size: 0.96rem;
       }
 
       .game-frame {
-        position: relative;
         overflow: hidden;
         width: 100%;
-        border: 5px solid #fff;
-        border-radius: 22px;
-        background: #88d9f4;
-        box-shadow: 0 18px 44px #24718b2b, 0 3px 8px #24718b1a;
+        border: 1px solid #9faeff55;
+        border-radius: 18px;
+        background: #161c36;
+        box-shadow: 0 20px 55px #0008, 0 0 24px #6f71bd2a;
         touch-action: manipulation;
       }
 
@@ -67,47 +61,47 @@
         touch-action: manipulation;
       }
 
-      .instructions {
-        margin: 16px 0 0;
-        color: #49697b;
-        font-size: 0.95rem;
-        line-height: 1.55;
+      .controls {
+        min-height: 58px;
+        margin: 12px 0 0;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 9px;
       }
 
-      .instructions strong {
-        color: #19536b;
-      }
-
-      #restart {
-        display: none;
-        margin: 16px auto 0;
-        padding: 11px 22px;
-        border: 0;
+      button {
+        min-height: 42px;
+        padding: 10px 17px;
+        border: 1px solid #aebeff66;
         border-radius: 999px;
-        background: #f5a623;
-        color: #fff;
+        background: #293557;
+        color: #f5f6ff;
         font: inherit;
+        font-size: 0.92rem;
         font-weight: 800;
         cursor: pointer;
-        box-shadow: 0 4px 0 #cf7e12;
-        transition: transform 120ms ease, filter 120ms ease;
+        transition: transform 120ms ease, filter 120ms ease, background 120ms ease;
       }
 
-      #restart:hover {
-        filter: brightness(1.05);
-        transform: translateY(-1px);
-      }
+      button:hover { filter: brightness(1.16); transform: translateY(-1px); }
+      button:active { transform: translateY(1px); }
+      button:focus-visible { outline: 3px solid #f5cf76; outline-offset: 3px; }
+      button.primary { border-color: #ffda7c; background: #d98b44; color: #211b2c; }
+      button.selected { border-color: #a5e8ff; background: #285d78; }
+      button:disabled { cursor: not-allowed; opacity: 0.58; }
+      [hidden] { display: none !important; }
 
-      #restart:active {
-        box-shadow: 0 2px 0 #cf7e12;
-        transform: translateY(2px);
+      .character-choice { width: min(100%, 320px); text-align: left; }
+      .character-choice small { display: block; margin-top: 3px; color: #cfdaee; font-weight: 500; }
+      .instructions {
+        margin: 10px auto 0;
+        max-width: 470px;
+        color: #b6c4df;
+        font-size: 0.91rem;
+        line-height: 1.55;
       }
-
-      #restart:focus-visible {
-        outline: 3px solid #14516a;
-        outline-offset: 4px;
-      }
-
+      .instructions strong { color: #f4d18c; }
       .visually-hidden {
         position: absolute;
         width: 1px;
@@ -123,15 +117,45 @@
   </head>
   <body>
     <main>
-      <h1>Flappy Bird</h1>
-      <p class="tagline">A little flap, a big adventure.</p>
+      <h1>DREAM ESCAPE</h1>
+      <p class="tagline">Four shifting worlds. One way out.</p>
       <div class="game-frame">
-        <canvas id="game" width="480" height="640" aria-label="Flappy Bird game. Press Space or click to flap.">
+        <canvas id="game" width="480" height="640" aria-label="Dream Escape game. Press Space or click to move upward.">
           Your browser does not support the canvas element.
         </canvas>
       </div>
-      <p class="instructions"><strong>Space</strong> or <strong>click / tap</strong> to flap<br>Fly through 20 pipes to win. Avoid the pipes, ceiling, and ground!</p>
-      <button id="restart" type="button">Play again</button>
+      <div id="menu-actions" class="controls">
+        <button id="play" class="primary" type="button">Play Game</button>
+        <button id="choose-character" type="button">Character Select</button>
+        <button id="show-instructions" type="button">Instructions</button>
+      </div>
+      <div id="character-panel" class="controls" hidden>
+        <button class="character-choice" data-character="0" type="button">Vesper <small>Gravity Drift · slow falling for 3 seconds</small></button>
+        <button class="character-choice" data-character="1" type="button">Orin <small>Stillpoint · freeze in place for 2 seconds</small></button>
+        <button class="character-choice" data-character="2" type="button">Nyra <small>Veil Step · phase through hazards for 2 seconds</small></button>
+        <button id="back-from-select" type="button">Back</button>
+      </div>
+      <div id="instruction-panel" class="controls" hidden>
+        <p class="instructions">
+          You are trapped in four unstable dream worlds. Survive each flight and its timed guardian encounter to escape.
+          <strong>Space / click / tap</strong> to rise · <strong>A</strong> to use your ability ·
+          <strong>Esc</strong> to pause · <strong>R</strong> to restart after a loss.
+          Pass each obstacle for 1 point; endure a guardian encounter for a 10-point bonus.
+        </p>
+        <button id="back-from-instructions" type="button">Back</button>
+      </div>
+      <div id="game-actions" class="controls" hidden>
+        <button id="ability" type="button">Ability ready (A)</button>
+        <button id="pause" type="button">Pause (Esc)</button>
+      </div>
+      <div id="pause-actions" class="controls" hidden>
+        <button id="resume" class="primary" type="button">Resume</button>
+        <button class="return-menu" type="button">Main Menu</button>
+      </div>
+      <div id="postgame-actions" class="controls" hidden>
+        <button id="play-again" class="primary" type="button">Play Again</button>
+        <button class="return-menu" type="button">Main Menu</button>
+      </div>
       <p id="game-status" class="visually-hidden" aria-live="polite"></p>
     </main>
 
@@ -141,65 +165,186 @@
 
         const canvas = document.querySelector("#game");
         const context = canvas.getContext("2d");
-        const restartButton = document.querySelector("#restart");
         const statusText = document.querySelector("#game-status");
+        const abilityButton = document.querySelector("#ability");
         const width = canvas.width;
         const height = canvas.height;
-        const groundHeight = 58;
-        const groundY = height - groundHeight;
-        const targetScore = 20;
-        const pipeWidth = 76;
-        const pipeGap = 178;
-        const pipeSpeed = 190;
-        const spawnEvery = 1.65;
+        const groundY = height - 42;
+        const birdX = 122;
+        const birdRadius = 15;
         const gravity = 1450;
         const flapVelocity = -440;
-        const birdRadius = 16;
-        const birdX = 122;
+        const gameSpeed = 1.2;
+        const flightDuration = 10;
+        const bossDuration = 10;
 
-        let state = "ready";
+        const characters = [
+          { name: "Vesper", ability: "Gravity Drift", kind: "slow", duration: 3, cooldown: 8, color: "#70d6ff" },
+          { name: "Orin", ability: "Stillpoint", kind: "freeze", duration: 2, cooldown: 9, color: "#c5a4ff" },
+          { name: "Nyra", ability: "Veil Step", kind: "phase", duration: 2, cooldown: 10, color: "#ffc47c" },
+        ];
+        const levels = [
+          { name: "Rainglass City", boss: "The Chrome Warden", sky: ["#263b5c", "#e98477"], accent: "#ffbd83", gap: 184, speed: 184, spawn: 1.72 },
+          { name: "Turning Atrium", boss: "The Velvet Sentinel", sky: ["#332c58", "#bd829c"], accent: "#ffe0a6", gap: 170, speed: 202, spawn: 1.58 },
+          { name: "Frostline Bastion", boss: "The Pale Engine", sky: ["#24465d", "#8dd1db"], accent: "#e5f7ff", gap: 156, speed: 220, spawn: 1.46 },
+          { name: "The Unmoored", boss: "The Hollow Architect", sky: ["#201e46", "#b16b9c"], accent: "#f6b3f0", gap: 144, speed: 240, spawn: 1.34 },
+        ];
+
+        const controls = {
+          menu: document.querySelector("#menu-actions"),
+          select: document.querySelector("#character-panel"),
+          instructions: document.querySelector("#instruction-panel"),
+          game: document.querySelector("#game-actions"),
+          pause: document.querySelector("#pause-actions"),
+          postgame: document.querySelector("#postgame-actions"),
+        };
+
+        let screen = "menu";
+        let selectedCharacter = 0;
+        let levelIndex = 0;
+        let stage = "flight";
+        let stageTime = 0;
         let score = 0;
         let birdY = height * 0.44;
         let birdVelocity = 0;
-        let pipes = [];
+        let obstacles = [];
+        let projectiles = [];
         let spawnTimer = 0;
-        let lastFrame = 0;
+        let projectileTimer = 0;
+        let wallTimer = 0;
+        let activeAbilityTime = 0;
+        let abilityCooldown = 0;
+        let transitionTime = 0;
+        let transitionTarget = null;
+        let shakeTime = 0;
         let worldTime = 0;
+        let lastFrame = 0;
+        let uiTimer = 0;
 
-        function resetGame() {
-          state = "ready";
-          score = 0;
-          birdY = height * 0.44;
-          birdVelocity = 0;
-          pipes = [];
-          spawnTimer = 0;
-          lastFrame = 0;
-          restartButton.style.display = "none";
-          statusText.textContent = "Ready. Press Space or click to start.";
+        function setScreen(nextScreen) {
+          screen = nextScreen;
+          controls.menu.hidden = screen !== "menu";
+          controls.select.hidden = screen !== "select";
+          controls.instructions.hidden = screen !== "instructions";
+          controls.game.hidden = screen !== "playing";
+          controls.pause.hidden = screen !== "paused";
+          controls.postgame.hidden = screen !== "gameover" && screen !== "won";
+          document.querySelector("#play-again").textContent = screen === "won" ? "Play Again" : "Try Again";
           draw();
         }
 
-        function endGame(result) {
-          state = result;
-          restartButton.style.display = "block";
-          statusText.textContent = result === "won"
-            ? `You won with ${score} points!`
-            : `Game over. Your final score is ${score}.`;
+        function setStatus(message) {
+          statusText.textContent = message;
+        }
+
+        function updateAbilityUi() {
+          const character = characters[selectedCharacter];
+          const active = activeAbilityTime > 0;
+          abilityButton.disabled = screen !== "playing" || (!active && abilityCooldown > 0);
+          abilityButton.textContent = active
+            ? `${character.ability}: ${activeAbilityTime.toFixed(1)}s`
+            : abilityCooldown > 0
+              ? `${character.ability}: ${abilityCooldown.toFixed(1)}s`
+              : `${character.ability} ready (A)`;
+        }
+
+        function resetRun() {
+          score = 0;
+          levelIndex = 0;
+          stage = "flight";
+          stageTime = 0;
+          birdY = height * 0.44;
+          birdVelocity = 0;
+          obstacles = [];
+          projectiles = [];
+          spawnTimer = 0;
+          projectileTimer = 0;
+          wallTimer = 0;
+          activeAbilityTime = 0;
+          abilityCooldown = 0;
+          transitionTime = 0;
+          transitionTarget = null;
+          shakeTime = 0;
+          setStatus(`Entering ${levels[0].name}. Survive the flight and guardian.`);
+          setScreen("playing");
+          updateAbilityUi();
+        }
+
+        function returnToMenu() {
+          obstacles = [];
+          projectiles = [];
+          activeAbilityTime = 0;
+          abilityCooldown = 0;
+          transitionTime = 0;
+          setStatus("Choose a path into the dream.");
+          setScreen("menu");
         }
 
         function flap() {
-          if (state === "ready") {
-            state = "playing";
-            statusText.textContent = "Game started.";
-          }
-          if (state !== "playing") return;
+          if (screen !== "playing") return;
           birdVelocity = flapVelocity;
         }
 
-        function addPipe() {
-          const margin = 105;
-          const openingCenter = margin + Math.random() * (groundY - pipeGap - margin * 2) + pipeGap / 2;
-          pipes.push({ x: width + 8, openingCenter, scored: false });
+        function useAbility() {
+          if (screen !== "playing" || activeAbilityTime > 0 || abilityCooldown > 0) return;
+          const character = characters[selectedCharacter];
+          activeAbilityTime = character.duration;
+          abilityCooldown = character.cooldown;
+          setStatus(`${character.name} uses ${character.ability}.`);
+          updateAbilityUi();
+        }
+
+        function startTransition(target) {
+          transitionTarget = target;
+          transitionTime = 0.8;
+        }
+
+        function enterStage(target) {
+          levelIndex = target.level;
+          stage = target.stage;
+          stageTime = 0;
+          obstacles = [];
+          projectiles = [];
+          spawnTimer = 0.85;
+          projectileTimer = 0.9;
+          wallTimer = 2.6;
+          if (stage === "boss") {
+            setStatus(`${levels[levelIndex].boss} appears. Survive the attack pattern!`);
+          } else {
+            birdY = height * 0.44;
+            birdVelocity = 0;
+            setStatus(`Dream ${levelIndex + 1}: ${levels[levelIndex].name}.`);
+          }
+        }
+
+        function finishBoss() {
+          score += 10;
+          if (levelIndex === levels.length - 1) {
+            setStatus(`You escaped the dream worlds with ${score} points.`);
+            setScreen("won");
+            return;
+          }
+          startTransition({ level: levelIndex + 1, stage: "flight" });
+        }
+
+        function loseGame(reason) {
+          setStatus(`Dream ended: ${reason}. Final score: ${score}.`);
+          setScreen("gameover");
+        }
+
+        function newObstacle(isBossAttack = false) {
+          const config = levels[levelIndex];
+          const margin = 96;
+          const gap = config.gap;
+          const center = margin + Math.random() * (groundY - gap - margin * 2) + gap / 2;
+          obstacles.push({
+            x: width + 10,
+            center,
+            gap,
+            scored: false,
+            bossAttack: isBossAttack,
+            seed: Math.random() * 20,
+          });
         }
 
         function circleHitsRect(cx, cy, radius, x, y, w, h) {
@@ -210,42 +355,135 @@
           return dx * dx + dy * dy < radius * radius;
         }
 
-        function update(delta) {
-          if (state !== "playing") return;
+        function obstacleIsSolid(obstacle) {
+          if (levelIndex !== 3) return true;
+          const visibility = (Math.sin(worldTime * 2.2 + obstacle.seed) + 1) / 2;
+          return visibility > 0.35;
+        }
 
-          birdVelocity += gravity * delta;
-          birdY += birdVelocity * delta;
-          spawnTimer += delta;
-          if (spawnTimer >= spawnEvery) {
-            spawnTimer -= spawnEvery;
-            addPipe();
+        function updatePlayer(delta) {
+          if (activeAbilityTime > 0 && characters[selectedCharacter].kind === "freeze") {
+            birdVelocity = 0;
+          } else {
+            let gravityScale = 1;
+            if (activeAbilityTime > 0 && characters[selectedCharacter].kind === "slow" && birdVelocity > 0) {
+              gravityScale = 0.18;
+            }
+            birdVelocity += gravity * gravityScale * delta;
+            if (activeAbilityTime > 0 && characters[selectedCharacter].kind === "slow" && birdVelocity > 0) {
+              birdVelocity = Math.min(birdVelocity, 150);
+            }
+            birdY += birdVelocity * delta;
           }
 
-          for (const pipe of pipes) {
-            pipe.x -= pipeSpeed * delta;
-            const openingTop = pipe.openingCenter - pipeGap / 2;
-            const openingBottom = pipe.openingCenter + pipeGap / 2;
-            if (
-              circleHitsRect(birdX, birdY, birdRadius, pipe.x, 0, pipeWidth, openingTop) ||
-              circleHitsRect(birdX, birdY, birdRadius, pipe.x, openingBottom, pipeWidth, groundY - openingBottom)
-            ) {
-              endGame("over");
-              return;
+          if (birdY - birdRadius <= 0) {
+            loseGame("you hit the ceiling");
+            return false;
+          }
+          if (birdY + birdRadius >= groundY) {
+            loseGame("you hit the ground");
+            return false;
+          }
+          return true;
+        }
+
+        function updateObstacles(delta) {
+          const config = levels[levelIndex];
+          for (const obstacle of obstacles) {
+            obstacle.x -= (config.speed + (stage === "boss" ? 18 : 0)) * delta;
+            const openingTop = obstacle.center - obstacle.gap / 2;
+            const openingBottom = obstacle.center + obstacle.gap / 2;
+            const phased = activeAbilityTime > 0 && characters[selectedCharacter].kind === "phase";
+            if (!phased && obstacleIsSolid(obstacle) && (
+              circleHitsRect(birdX, birdY, birdRadius, obstacle.x, 0, 68, openingTop) ||
+              circleHitsRect(birdX, birdY, birdRadius, obstacle.x, openingBottom, 68, groundY - openingBottom)
+            )) {
+              loseGame(stage === "boss" && obstacle.bossAttack ? "a guardian wall caught you" : "you struck a dream structure");
+              return false;
             }
-            if (!pipe.scored && pipe.x + pipeWidth < birdX) {
-              pipe.scored = true;
+            if (!obstacle.bossAttack && !obstacle.scored && obstacle.x + 68 < birdX) {
+              obstacle.scored = true;
               score += 1;
-              statusText.textContent = `Score: ${score}.`;
-              if (score >= targetScore) {
-                endGame("won");
-                return;
-              }
+              setStatus(`Obstacle passed. Score: ${score}.`);
             }
           }
-          pipes = pipes.filter((pipe) => pipe.x + pipeWidth > -10);
+          obstacles = obstacles.filter((obstacle) => obstacle.x + 70 > 0);
+          return true;
+        }
 
-          if (birdY - birdRadius <= 0 || birdY + birdRadius >= groundY) {
-            endGame("over");
+        function updateProjectiles(delta) {
+          const config = levels[levelIndex];
+          for (const projectile of projectiles) {
+            projectile.x -= projectile.speed * delta;
+            const dx = projectile.x - birdX;
+            const dy = projectile.y - birdY;
+            const phased = activeAbilityTime > 0 && characters[selectedCharacter].kind === "phase";
+            if (!phased && dx * dx + dy * dy < (projectile.radius + birdRadius) ** 2) {
+              loseGame("a guardian projectile hit you");
+              return false;
+            }
+          }
+          projectiles = projectiles.filter((projectile) => projectile.x + projectile.radius > 0);
+
+          if (stage === "boss") {
+            projectileTimer -= delta;
+            if (projectileTimer <= 0) {
+              const targetY = Math.max(70, Math.min(groundY - 70, birdY + (Math.random() - 0.5) * 130));
+              projectiles.push({
+                x: width - 58,
+                y: targetY,
+                radius: 11 + levelIndex,
+                speed: 230 + levelIndex * 32,
+              });
+              projectileTimer = Math.max(1.05, 2.05 - levelIndex * 0.2);
+              shakeTime = 0.22;
+            }
+            wallTimer -= delta;
+            if (wallTimer <= 0) {
+              newObstacle(true);
+              wallTimer = Math.max(2.4, 4.2 - levelIndex * 0.35);
+              shakeTime = 0.34;
+            }
+          }
+          return true;
+        }
+
+        function update(delta) {
+          if (screen !== "playing") return;
+          if (transitionTime > 0) {
+            transitionTime = Math.max(0, transitionTime - delta);
+            if (transitionTime === 0 && transitionTarget) {
+              const target = transitionTarget;
+              transitionTarget = null;
+              enterStage(target);
+            }
+            return;
+          }
+
+          stageTime += delta;
+          abilityCooldown = Math.max(0, abilityCooldown - delta);
+          activeAbilityTime = Math.max(0, activeAbilityTime - delta);
+          shakeTime = Math.max(0, shakeTime - delta);
+          uiTimer += delta;
+          if (uiTimer >= 0.12) {
+            uiTimer = 0;
+            updateAbilityUi();
+          }
+
+          if (!updatePlayer(delta)) return;
+          if (stage === "flight") {
+            spawnTimer -= delta;
+            if (spawnTimer <= 0) {
+              newObstacle();
+              spawnTimer = levels[levelIndex].spawn;
+            }
+          }
+          if (!updateObstacles(delta) || !updateProjectiles(delta)) return;
+
+          if (stage === "flight" && stageTime >= flightDuration) {
+            startTransition({ level: levelIndex, stage: "boss" });
+          } else if (stage === "boss" && stageTime >= bossDuration) {
+            finishBoss();
           }
         }
 
@@ -255,173 +493,400 @@
           context.fill();
         }
 
-        function drawCloud(x, y, scale) {
-          context.fillStyle = "rgba(255, 255, 255, 0.72)";
-          context.beginPath();
-          context.arc(x, y, 18 * scale, 0, Math.PI * 2);
-          context.arc(x + 22 * scale, y - 10 * scale, 24 * scale, 0, Math.PI * 2);
-          context.arc(x + 48 * scale, y, 18 * scale, 0, Math.PI * 2);
-          context.fill();
-          context.fillRect(x - 1 * scale, y - 2 * scale, 51 * scale, 20 * scale);
-        }
-
-        function drawPipe(pipe) {
-          const openingTop = pipe.openingCenter - pipeGap / 2;
-          const openingBottom = pipe.openingCenter + pipeGap / 2;
-          const gradient = context.createLinearGradient(pipe.x, 0, pipe.x + pipeWidth, 0);
-          gradient.addColorStop(0, "#35a943");
-          gradient.addColorStop(0.35, "#69d354");
-          gradient.addColorStop(1, "#278b3b");
+        function drawBackground(index) {
+          const config = levels[index];
+          const gradient = context.createLinearGradient(0, 0, 0, groundY);
+          gradient.addColorStop(0, config.sky[0]);
+          gradient.addColorStop(1, config.sky[1]);
           context.fillStyle = gradient;
-          context.strokeStyle = "#237a38";
-          context.lineWidth = 3;
+          context.fillRect(0, 0, width, height);
 
-          context.fillRect(pipe.x + 5, 0, pipeWidth - 10, openingTop - 18);
-          context.strokeRect(pipe.x + 5, -2, pipeWidth - 10, openingTop - 16);
-          roundedRect(pipe.x, openingTop - 20, pipeWidth, 22, 5);
-          context.strokeRect(pipe.x, openingTop - 20, pipeWidth, 22);
+          context.fillStyle = "#0e142b66";
+          for (let i = 0; i < 9; i++) {
+            const buildingWidth = 34 + (i % 3) * 15;
+            const x = i * 62 - ((worldTime * (18 + index * 3)) % 62);
+            const top = 120 + ((i * 43) % 180);
+            context.save();
+            if (index === 3) {
+              context.translate(x + buildingWidth / 2, top + 90);
+              context.rotate(Math.sin(worldTime + i) * 0.05);
+              context.fillRect(-buildingWidth / 2, -90, buildingWidth, 190);
+            } else {
+              context.fillRect(x, top, buildingWidth, groundY - top);
+            }
+            context.restore();
+            context.fillStyle = `${config.accent}55`;
+            for (let row = 0; row < 4; row++) {
+              const wx = x + 7 + (row % 2) * 12;
+              const wy = top + 15 + row * 22;
+              context.fillRect(wx, wy, 5, 8);
+            }
+            context.fillStyle = "#0e142b66";
+          }
 
-          context.fillRect(pipe.x + 5, openingBottom + 18, pipeWidth - 10, groundY - openingBottom - 18);
-          context.strokeRect(pipe.x + 5, openingBottom + 18, pipeWidth - 10, groundY - openingBottom - 16);
-          roundedRect(pipe.x, openingBottom - 2, pipeWidth, 22, 5);
-          context.strokeRect(pipe.x, openingBottom - 2, pipeWidth, 22);
-
-          context.fillStyle = "rgba(255, 255, 255, 0.2)";
-          context.fillRect(pipe.x + 12, 0, 8, Math.max(0, openingTop - 24));
-          context.fillRect(pipe.x + 12, openingBottom + 24, 8, Math.max(0, groundY - openingBottom - 24));
+          if (index === 0) {
+            context.strokeStyle = "#d9efff55";
+            context.lineWidth = 1;
+            for (let i = 0; i < 46; i++) {
+              const x = (i * 83 + worldTime * 185) % width;
+              const y = (i * 47 + worldTime * 280) % groundY;
+              context.beginPath();
+              context.moveTo(x, y);
+              context.lineTo(x - 7, y + 18);
+              context.stroke();
+            }
+          } else if (index === 2) {
+            context.fillStyle = "#f4ffff88";
+            for (let i = 0; i < 34; i++) {
+              const x = (i * 71 + Math.sin(worldTime + i) * 12) % width;
+              const y = (i * 61 + worldTime * 34) % groundY;
+              context.fillRect(x, y, 3, 3);
+            }
+          } else if (index === 3) {
+            context.strokeStyle = "#f7baff33";
+            context.lineWidth = 2;
+            for (let i = 0; i < 5; i++) {
+              const y = 110 + i * 72 + Math.sin(worldTime * 1.4 + i) * 10;
+              context.beginPath();
+              context.moveTo(0, y);
+              context.lineTo(width, y + Math.sin(worldTime + i) * 22);
+              context.stroke();
+            }
+          }
         }
 
-        function drawBird() {
-          const tilt = state === "playing"
-            ? Math.max(-0.45, Math.min(0.9, birdVelocity / 650))
-            : 0;
-          context.save();
-          context.translate(birdX, birdY);
-          context.rotate(tilt);
+        function drawGround(index) {
+          const config = levels[index];
+          context.fillStyle = "#11182a";
+          context.fillRect(0, groundY, width, height - groundY);
+          context.fillStyle = config.accent;
+          context.globalAlpha = 0.82;
+          context.fillRect(0, groundY, width, 5);
+          context.globalAlpha = 1;
+          context.fillStyle = "#ffffff22";
+          const offset = (worldTime * levels[index].speed) % 48;
+          for (let x = -48 + offset; x < width; x += 48) {
+            context.fillRect(x, groundY + 16, 23, 3);
+          }
+        }
 
-          context.fillStyle = "#ef9f24";
-          context.beginPath();
-          context.ellipse(-3, 5, 12, 8, -0.25, 0, Math.PI * 2);
-          context.fill();
-          context.fillStyle = "#ffd344";
-          context.beginPath();
-          context.ellipse(0, 0, 17, 14, 0, 0, Math.PI * 2);
-          context.fill();
-          context.fillStyle = "#fff4d2";
-          context.beginPath();
-          context.ellipse(5, 4, 9, 6, 0.1, 0, Math.PI * 2);
-          context.fill();
-          context.fillStyle = "#fff";
-          context.beginPath();
-          context.arc(8, -6, 5, 0, Math.PI * 2);
-          context.fill();
-          context.fillStyle = "#17364b";
-          context.beginPath();
-          context.arc(10, -6, 2, 0, Math.PI * 2);
-          context.fill();
-          context.fillStyle = "#f07835";
-          context.beginPath();
-          context.moveTo(14, 0);
-          context.lineTo(27, 4);
-          context.lineTo(14, 8);
-          context.closePath();
-          context.fill();
+        function drawObstacle(obstacle) {
+          const top = obstacle.center - obstacle.gap / 2;
+          const bottom = obstacle.center + obstacle.gap / 2;
+          const config = levels[levelIndex];
+          const visibility = levelIndex === 3 ? 0.22 + 0.78 * ((Math.sin(worldTime * 2.2 + obstacle.seed) + 1) / 2) : 1;
+          context.save();
+          context.globalAlpha = visibility;
+          context.fillStyle = obstacle.bossAttack ? "#a43c63" : "#1d3152";
+          context.strokeStyle = obstacle.bossAttack ? "#ffd0a1" : config.accent;
+          context.lineWidth = 3;
+          context.fillRect(obstacle.x, 0, 68, top);
+          context.strokeRect(obstacle.x + 2, 0, 64, top);
+          context.fillRect(obstacle.x, bottom, 68, groundY - bottom);
+          context.strokeRect(obstacle.x + 2, bottom, 64, groundY - bottom);
+          context.fillStyle = config.accent;
+          context.globalAlpha = visibility * 0.65;
+          context.fillRect(obstacle.x + 12, 0, 5, Math.max(0, top - 8));
+          context.fillRect(obstacle.x + 12, bottom + 8, 5, Math.max(0, groundY - bottom - 8));
           context.restore();
         }
 
-        function drawOverlay(title, subtitle) {
-          context.fillStyle = "rgba(17, 54, 72, 0.26)";
-          context.fillRect(0, 0, width, groundY);
+        function drawProjectile(projectile) {
+          const gradient = context.createRadialGradient(projectile.x - 3, projectile.y - 3, 1, projectile.x, projectile.y, projectile.radius);
+          gradient.addColorStop(0, "#fff5cf");
+          gradient.addColorStop(0.45, "#ff9d67");
+          gradient.addColorStop(1, "#e33e77");
+          context.fillStyle = gradient;
+          context.beginPath();
+          context.arc(projectile.x, projectile.y, projectile.radius, 0, Math.PI * 2);
+          context.fill();
+        }
+
+        function drawBoss() {
+          const config = levels[levelIndex];
+          const x = width - 56;
+          const y = 166 + Math.sin(worldTime * (1.5 + levelIndex * 0.15)) * 52;
+          context.save();
+          context.translate(x, y);
+          context.rotate(Math.sin(worldTime * 0.8) * 0.08);
+          context.fillStyle = "#171b35";
+          context.strokeStyle = config.accent;
+          context.lineWidth = 4;
+          context.beginPath();
+          context.moveTo(-30, -34);
+          context.lineTo(18, -38);
+          context.lineTo(39, 0);
+          context.lineTo(16, 38);
+          context.lineTo(-30, 30);
+          context.lineTo(-42, 0);
+          context.closePath();
+          context.fill();
+          context.stroke();
+          context.fillStyle = config.accent;
+          context.beginPath();
+          context.arc(-7, -4, 7 + Math.sin(worldTime * 5) * 2, 0, Math.PI * 2);
+          context.fill();
+          context.fillStyle = "#f8f2ff";
+          context.fillRect(14, -4, 7, 7);
+          context.restore();
+        }
+
+        function drawCharacter() {
+          const character = characters[selectedCharacter];
+          const phased = activeAbilityTime > 0 && character.kind === "phase";
+          context.save();
+          context.translate(birdX, birdY);
+          context.rotate(Math.max(-0.45, Math.min(0.8, birdVelocity / 650)));
+          if (activeAbilityTime > 0) {
+            context.strokeStyle = character.color;
+            context.globalAlpha = 0.6 + Math.sin(worldTime * 18) * 0.2;
+            context.lineWidth = 3;
+            context.beginPath();
+            context.arc(0, 0, 26, 0, Math.PI * 2);
+            context.stroke();
+          }
+          context.globalAlpha = phased ? 0.35 : 1;
+          context.fillStyle = "#20283c";
+          roundedRect(-13, -2, 25, 28, 8);
+          context.fillStyle = character.color;
+          context.beginPath();
+          context.arc(0, -8, 15, 0, Math.PI * 2);
+          context.fill();
           context.fillStyle = "#fff";
+          context.beginPath();
+          context.arc(5, -11, 4, 0, Math.PI * 2);
+          context.fill();
+          context.fillStyle = "#20283c";
+          context.beginPath();
+          context.arc(6, -11, 2, 0, Math.PI * 2);
+          context.fill();
+          context.fillStyle = "#f6d79a";
+          context.fillRect(-7, 11, 15, 3);
+          context.restore();
+        }
+
+        function drawHud() {
+          const config = levels[levelIndex];
+          context.fillStyle = "#0b1027cc";
+          roundedRect(12, 12, 112, 52, 12);
+          context.fillStyle = "#c4d2ec";
+          context.textAlign = "left";
+          context.textBaseline = "middle";
+          context.font = "700 12px Trebuchet MS, sans-serif";
+          context.fillText("DREAM SCORE", 23, 28);
+          context.fillStyle = "#fff";
+          context.font = "800 22px Trebuchet MS, sans-serif";
+          context.fillText(String(score).padStart(2, "0"), 23, 49);
+
+          context.textAlign = "center";
+          context.fillStyle = "#fff";
+          context.font = "700 14px Trebuchet MS, sans-serif";
+          context.fillText(`${levelIndex + 1} / 4 · ${config.name}`, width / 2, 28);
+          context.font = "600 12px Trebuchet MS, sans-serif";
+          context.fillStyle = "#e0e5f5";
+          context.fillText(stage === "boss" ? config.boss : "DREAM FLIGHT", width / 2, 47);
+
+          if (stage === "boss") {
+            const barWidth = 230;
+            const progress = Math.max(0, 1 - stageTime / bossDuration);
+            context.fillStyle = "#080d1d99";
+            roundedRect(width / 2 - barWidth / 2 - 7, 65, barWidth + 14, 14, 7);
+            context.fillStyle = "#483452";
+            roundedRect(width / 2 - barWidth / 2, 68, barWidth, 8, 4);
+            context.fillStyle = "#ffb27b";
+            roundedRect(width / 2 - barWidth / 2, 68, barWidth * progress, 8, 4);
+          }
+
+          const character = characters[selectedCharacter];
+          const abilityText = activeAbilityTime > 0
+            ? `${character.ability.toUpperCase()} ${activeAbilityTime.toFixed(1)}s`
+            : abilityCooldown > 0
+              ? `RECHARGE ${abilityCooldown.toFixed(1)}s`
+              : `${character.ability.toUpperCase()} READY · A`;
+          context.textAlign = "right";
+          context.font = "700 12px Trebuchet MS, sans-serif";
+          context.fillStyle = character.color;
+          context.fillText(abilityText, width - 16, height - 20);
+        }
+
+        function drawSpinningPrism(x, y, size) {
+          context.save();
+          context.translate(x, y);
+          context.rotate(worldTime * 1.8);
+          context.strokeStyle = "#ffe6aa";
+          context.fillStyle = "#fff0c966";
+          context.lineWidth = 3;
+          context.beginPath();
+          context.moveTo(0, -size);
+          context.lineTo(size * 0.72, 0);
+          context.lineTo(0, size);
+          context.lineTo(-size * 0.72, 0);
+          context.closePath();
+          context.fill();
+          context.stroke();
+          context.beginPath();
+          context.moveTo(0, -size);
+          context.lineTo(0, size);
+          context.stroke();
+          context.restore();
+        }
+
+        function drawIntro(title, subtitle, detail) {
+          drawBackground(0);
+          drawGround(0);
+          drawSpinningPrism(width / 2, 215 + Math.sin(worldTime * 2) * 8, 34);
           context.textAlign = "center";
           context.textBaseline = "middle";
-          context.font = "800 38px Trebuchet MS, sans-serif";
-          context.shadowColor = "rgba(20, 66, 83, 0.35)";
-          context.shadowBlur = 5;
-          context.fillText(title, width / 2, height * 0.4);
+          context.fillStyle = "#fff";
+          context.shadowColor = "#c8a9ff";
+          context.shadowBlur = 18;
+          context.font = "900 35px Trebuchet MS, sans-serif";
+          context.fillText(title, width / 2, 315);
           context.shadowBlur = 0;
-          context.font = "600 17px Trebuchet MS, sans-serif";
-          context.fillText(subtitle, width / 2, height * 0.4 + 42);
-          context.shadowBlur = 0;
+          context.fillStyle = "#f3d9ac";
+          context.font = "700 17px Trebuchet MS, sans-serif";
+          context.fillText(subtitle, width / 2, 354);
+          context.fillStyle = "#d8e2f5";
+          context.font = "500 14px Trebuchet MS, sans-serif";
+          detail.split("\n").forEach((line, index) => {
+            context.fillText(line, width / 2, 390 + index * 22);
+          });
+        }
+
+        function drawWorld() {
+          drawBackground(levelIndex);
+          context.save();
+          if (shakeTime > 0) {
+            context.translate((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 7);
+          }
+          if (stage === "boss") drawBoss();
+          for (const obstacle of obstacles) drawObstacle(obstacle);
+          for (const projectile of projectiles) drawProjectile(projectile);
+          drawCharacter();
+          drawGround(levelIndex);
+          context.restore();
+          drawHud();
+
+          if (levelIndex === 3) {
+            context.fillStyle = `rgba(20, 10, 42, ${0.08 + (Math.sin(worldTime * 2) + 1) * 0.035})`;
+            context.fillRect(0, 0, width, groundY);
+          }
+          if (transitionTime > 0) {
+            const progress = 1 - transitionTime / 0.8;
+            const alpha = progress < 0.5 ? progress * 2 : (1 - progress) * 2;
+            context.fillStyle = `rgba(0, 0, 0, ${alpha})`;
+            context.fillRect(0, 0, width, height);
+            if (alpha > 0.65) {
+              context.fillStyle = "#fff";
+              context.textAlign = "center";
+              context.font = "800 19px Trebuchet MS, sans-serif";
+              const target = transitionTarget;
+              const label = target
+                ? target.stage === "boss" ? "A GUARDIAN AWAKENS" : `ENTERING ${levels[target.level].name.toUpperCase()}`
+                : "DREAM SHIFT";
+              context.fillText(label, width / 2, height / 2);
+            }
+          }
+        }
+
+        function drawOverlay(title, subtitle, detail = "") {
+          context.fillStyle = "#090d20c9";
+          context.fillRect(0, 0, width, groundY);
+          context.textAlign = "center";
+          context.textBaseline = "middle";
+          context.fillStyle = "#fff";
+          context.font = "900 36px Trebuchet MS, sans-serif";
+          context.fillText(title, width / 2, height * 0.39);
+          context.fillStyle = "#f6d59a";
+          context.font = "700 17px Trebuchet MS, sans-serif";
+          context.fillText(subtitle, width / 2, height * 0.39 + 43);
+          context.fillStyle = "#d9e2f2";
+          context.font = "500 14px Trebuchet MS, sans-serif";
+          context.fillText(detail, width / 2, height * 0.39 + 73);
         }
 
         function draw() {
-          const sky = context.createLinearGradient(0, 0, 0, groundY);
-          sky.addColorStop(0, "#78d2f2");
-          sky.addColorStop(1, "#d5f3ee");
-          context.fillStyle = sky;
-          context.fillRect(0, 0, width, height);
-
-          drawCloud(58 - (worldTime * 13) % 600, 118, 0.8);
-          drawCloud(310 - (worldTime * 9) % 600, 205, 0.62);
-          drawCloud(430 - (worldTime * 11) % 650, 83, 0.55);
-
-          context.fillStyle = "#9cdda5";
-          context.beginPath();
-          context.moveTo(0, groundY - 75);
-          context.quadraticCurveTo(120, groundY - 150, 240, groundY - 70);
-          context.quadraticCurveTo(365, groundY - 152, width, groundY - 62);
-          context.lineTo(width, groundY);
-          context.lineTo(0, groundY);
-          context.fill();
-
-          for (const pipe of pipes) drawPipe(pipe);
-          drawBird();
-
-          context.fillStyle = "#78c950";
-          context.fillRect(0, groundY - 9, width, 9);
-          context.fillStyle = "#e9c879";
-          context.fillRect(0, groundY, width, groundHeight);
-          context.fillStyle = "#d4ad5f";
-          for (let x = -24 + (worldTime * pipeSpeed) % 48; x < width; x += 48) {
-            context.fillRect(x, groundY + 18, 24, 5);
-            context.fillRect(x + 18, groundY + 37, 24, 5);
+          if (screen === "menu") {
+            drawIntro("DREAM ESCAPE", "A world is only as stable as your next breath.", "You are lost between four strange worlds.\nSurvive their guardians and find your way out.");
+            return;
+          }
+          if (screen === "select") {
+            drawIntro("CHOOSE A DREAMER", "Pick one ability for the journey.", characters[selectedCharacter].name + " · " + characters[selectedCharacter].ability);
+            return;
+          }
+          if (screen === "instructions") {
+            drawIntro("HOW TO ESCAPE", "Rise. Dodge. Keep moving.", "Pass obstacles for points. Guardians test your timing.\nEach world gets faster; abilities recharge after use.");
+            return;
           }
 
-          context.fillStyle = "rgba(255, 255, 255, 0.92)";
-          roundedRect(16, 16, 104, 48, 16);
-          context.fillStyle = "#174b5f";
-          context.textAlign = "left";
-          context.textBaseline = "middle";
-          context.font = "700 14px Trebuchet MS, sans-serif";
-          context.fillText("SCORE", 28, 32);
-          context.font = "800 22px Trebuchet MS, sans-serif";
-          context.fillText(String(score).padStart(2, "0"), 28, 51);
-
-          if (state === "ready") drawOverlay("Ready?", "Click or press Space to flap");
-          if (state === "over") drawOverlay("Game Over", `Final score: ${score}`);
-          if (state === "won") drawOverlay("You Win!", "Amazing flying — you reached 20!");
+          drawWorld();
+          if (screen === "paused") drawOverlay("PAUSED", "The dream is holding its breath.", "Press Esc or choose Resume.");
+          if (screen === "gameover") drawOverlay("LOST IN THE DREAM", `Final score: ${score}`, "Restart to try another path.");
+          if (screen === "won") {
+            drawOverlay("YOU ARE AWAKE", `Final score: ${score}`, "The four worlds have released you.");
+            drawSpinningPrism(width / 2, height * 0.57, 28);
+          }
         }
 
-        function frame(timestamp) {
+        function renderFrame(timestamp) {
           if (!lastFrame) lastFrame = timestamp;
-          const delta = Math.min((timestamp - lastFrame) / 1000, 0.035);
+          const frameDelta = Math.min((timestamp - lastFrame) / 1000, 0.035);
+          const delta = frameDelta * gameSpeed;
           lastFrame = timestamp;
           worldTime += delta;
           update(delta);
           draw();
-          requestAnimationFrame(frame);
+          requestAnimationFrame(renderFrame);
         }
 
+        document.querySelector("#play").addEventListener("click", resetRun);
+        document.querySelector("#choose-character").addEventListener("click", () => setScreen("select"));
+        document.querySelector("#show-instructions").addEventListener("click", () => setScreen("instructions"));
+        document.querySelector("#back-from-select").addEventListener("click", () => setScreen("menu"));
+        document.querySelector("#back-from-instructions").addEventListener("click", () => setScreen("menu"));
+        document.querySelectorAll(".character-choice").forEach((button) => {
+          button.addEventListener("click", () => {
+            selectedCharacter = Number(button.dataset.character);
+            document.querySelectorAll(".character-choice").forEach((choice, index) => {
+              choice.classList.toggle("selected", index === selectedCharacter);
+              choice.setAttribute("aria-pressed", String(index === selectedCharacter));
+            });
+            setStatus(`${characters[selectedCharacter].name} selected.`);
+            draw();
+          });
+        });
+        document.querySelector("#ability").addEventListener("click", useAbility);
+        document.querySelector("#pause").addEventListener("click", () => setScreen("paused"));
+        document.querySelector("#resume").addEventListener("click", () => setScreen("playing"));
+        document.querySelector("#play-again").addEventListener("click", resetRun);
+        document.querySelectorAll(".return-menu").forEach((button) => button.addEventListener("click", returnToMenu));
         canvas.addEventListener("pointerdown", (event) => {
           event.preventDefault();
-          if (state === "over" || state === "won") return;
           flap();
         });
-
         window.addEventListener("keydown", (event) => {
           if (event.code === "Space" || event.code === "ArrowUp") {
             event.preventDefault();
-            if (state === "over" || state === "won") return;
             flap();
-          } else if ((event.code === "KeyR" || event.code === "Enter") && (state === "over" || state === "won")) {
-            resetGame();
+          } else if (event.code === "KeyA") {
+            event.preventDefault();
+            useAbility();
+          } else if (event.code === "Escape") {
+            if (screen === "playing") setScreen("paused");
+            else if (screen === "paused") setScreen("playing");
+          } else if (event.code === "KeyR" && screen === "gameover") {
+            resetRun();
           }
         });
 
-        restartButton.addEventListener("click", resetGame);
-        resetGame();
-        requestAnimationFrame(frame);
+        document.querySelectorAll(".character-choice").forEach((button, index) => {
+          button.classList.toggle("selected", index === selectedCharacter);
+          button.setAttribute("aria-pressed", String(index === selectedCharacter));
+        });
+        setStatus("Choose a path into the dream.");
+        updateAbilityUi();
+        draw();
+        requestAnimationFrame(renderFrame);
       })();
     </script>
   </body>
